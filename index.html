@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aditi Kumari — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident designer's folio — few words, the work does the talking, small mono captions like a printed index.
+   IDEA: a conference lanyard + a light-table index: a badge swings over a giant name, then the work is laid out and numbered 001–012.
+   PICTURE: hero = draggable ID badge on an orange strap over ADITI KUMARI; then each project shown whole, never cropped, in sideways reels.
+   COLOUR and TYPE: white paper, near-black ink, one AppStorys-orange accent; Anton for the name, Inter Tight for text, Plex Mono for labels.
+   LAYOUT: hero → Socials → Motion → Web & Pitch decks (one reel per project) → wall → one-line footer; each project opens a full-screen sheet. */
+:root{color-scheme:light;--bg:#fafaf7;--paper:#fff;--ink:#0e0e0e;--mute:#8b8a84;--line:#e3e2dc;--acc:#ff5a1f;--acc2:#ffb08f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.4;text-transform:uppercase}
+.mute{color:var(--mute)}
+.wrap{padding-inline:max(2.2vw,14px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px max(2.2vw,14px);color:var(--ink);pointer-events:none;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.nav>*{pointer-events:auto}
+.nav .brand{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.01em;text-decoration:none;text-transform:uppercase}
+.nav .links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.nav .links a{text-decoration:none}
+.nav .links a:hover{text-decoration:underline}
+.nav .role{text-align:right}
+
+/* hero */
+.hero{position:relative;height:max(620px,100svh);overflow:hidden;background:var(--paper)}
+.hero .tl{position:absolute;left:max(2.2vw,14px);top:30%;max-width:270px}
+.hero .tl .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+.hero .tr{position:absolute;right:max(2.2vw,14px);top:30%;max-width:330px;text-align:right;font-size:clamp(17px,1.6vw,21px);line-height:1.3}
+.name{position:absolute;left:0;right:0;bottom:-.06em;margin:0;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(64px,16.4vw,330px);line-height:.86;letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap;text-align:center;user-select:none}
+.name span{color:var(--acc)}
+.hint{position:absolute;left:50%;bottom:calc(16.4vw * .86 + 22px);transform:translateX(-50%);display:none}
+.scrolldown{position:absolute;left:max(2.2vw,14px);bottom:calc(min(16.4vw,330px) * .86 + 18px)}
+.scrolldown2{position:absolute;right:max(2.2vw,14px);bottom:calc(min(16.4vw,330px) * .86 + 18px)}
+
+/* lanyard */
+.lan{position:absolute;top:-30px;left:50%;width:0;height:0;z-index:5}
+.swing{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.strap{position:absolute;left:-17px;top:0;width:34px;height:var(--strap,34vh);background:var(--acc);overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.06),inset -6px 0 0 rgba(255,255,255,.12)}
+.strap i{position:absolute;left:50%;top:40px;transform:translateX(-50%) rotate(90deg);transform-origin:center;white-space:nowrap;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;color:#fff;width:0;display:flex;justify-content:center}
+.strap i b{display:block;transform:translateY(-50%);font-weight:500}
+.clip{position:absolute;left:-14px;top:calc(var(--strap,34vh) - 6px);width:28px;height:34px;border-radius:6px;background:linear-gradient(#cfcfcb,#9b9b96);box-shadow:0 1px 0 #fff inset,0 3px 6px rgba(0,0,0,.25)}
+.clip:after{content:"";position:absolute;left:8px;top:22px;width:12px;height:16px;border:3px solid #9b9b96;border-top:0;border-radius:0 0 8px 8px}
+.badge{position:absolute;left:calc(var(--bw) / -2);top:calc(var(--strap,34vh) + 30px);--bw:clamp(200px,19vw,268px);width:var(--bw);aspect-ratio:5/7.4;border-radius:16px;background:#111;color:#fff;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.12) inset;cursor:grab;touch-action:none;transform-origin:50% -30px;user-select:none}
+.badge:active{cursor:grabbing}
+.badge:before{content:"";position:absolute;left:50%;top:8px;width:38px;height:8px;margin-left:-19px;border-radius:8px;background:var(--bg);box-shadow:inset 0 2px 2px rgba(0,0,0,.4)}
+.badge .bt{display:flex;justify-content:space-between;margin-top:10px;font-size:10px}
+.badge .ph{flex:1;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#222;min-height:0}
+.badge .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.badge .tag{align-self:flex-start;background:var(--acc);color:#fff;border-radius:4px;padding:2px 7px;font-size:10px}
+.badge .bn{font-family:"Anton",sans-serif;font-size:clamp(26px,2.6vw,36px);line-height:1;text-transform:uppercase}
+.badge .bf{display:flex;justify-content:space-between;align-items:end;font-size:10px;color:#bdbdb8}
+.badge .bar{display:flex;gap:2px;height:20px;align-items:stretch}
+.badge .bar i{display:block;background:#e8e8e4}
+
+
+/* section heads */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:clamp(56px,8vw,120px);padding-bottom:22px;border-bottom:1px solid var(--ink)}
+.sh h2{margin:0;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(44px,8vw,120px);line-height:.9;text-transform:uppercase}
+.sh h2 sup{font-family:"IBM Plex Mono",monospace;font-size:.16em;vertical-align:top;margin-left:6px;position:relative;top:.4em}
+
+
+
+
+/* wall */
+.wall{position:relative;height:clamp(620px,120vh,1150px);overflow:hidden;background:#111;margin-top:28px}
+.wall .cols{position:absolute;left:0;right:0;top:-12%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 10px}
+.wall .col{display:flex;flex-direction:column;gap:10px;will-change:transform}
+.wall button{border:0;padding:0;background:#222;cursor:pointer;display:block;overflow:hidden}
+.wall img{width:100%;height:auto;transition:transform .6s,filter .6s}
+.wall button:hover img{transform:scale(1.04)}
+.wall .over{position:absolute;inset:auto 0 0;padding:120px max(2.2vw,14px) 26px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;pointer-events:none;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.wall .over b{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(36px,6vw,92px);line-height:.9;text-transform:uppercase}
+
+
+
+
+/* category rows */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.filters button{min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prow[hidden]{display:none}
+.ph2 .ct{color:var(--acc)}
+.cat .sh{padding-top:clamp(70px,9vw,140px)}
+.prow{padding-block:clamp(26px,3vw,44px);border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.ph2{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ph2 .nm{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.ph2 h3{margin:0;font-size:clamp(26px,3vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1}
+.ph2 .ds{max-width:52ch;color:#45443f;margin:8px 0 0;font-size:15px;line-height:1.45}
+.ph2 .act{display:flex;gap:8px;align-items:center}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
+.reel::-webkit-scrollbar{display:none}
+.reel>*{flex:none;scroll-snap-align:start;height:var(--h,clamp(300px,34vw,500px));border:0;padding:0;background:#ecebe5;cursor:zoom-in;position:relative}
+.reel img,.reel video{height:100%;width:auto;max-width:none;display:block}
+.reel .vid{cursor:default;background:#111}
+.reel .vid span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;border-radius:4px}
+.reel.wide{--h:clamp(220px,27vw,420px)}
+.foot2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:34px;border-top:1px solid var(--line);margin-top:0}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.viewer.on{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.viewer{transition:none}}
+.vbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:10px max(2.2vw,14px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.vbar .vt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{min-height:44px;min-width:44px;padding:0 16px;border-radius:99px;border:1px solid var(--ink);background:var(--paper);cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;white-space:nowrap}
+.pill.dark{background:var(--ink);color:#fff}
+.vhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;padding-top:clamp(36px,6vw,80px);padding-bottom:30px;border-bottom:1px solid var(--ink)}
+.vhead h2{margin:10px 0 0;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(48px,8.5vw,140px);line-height:.88;text-transform:uppercase}
+.vhead p{margin:0 0 16px;font-size:17px;max-width:58ch}
+.vhead dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.vhead dt{color:var(--mute)}.vhead dd{margin:0}
+.vsec{padding-top:clamp(36px,5vw,64px)}
+.vsec .st{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.vsec h3{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.02em}
+.vsec .note{max-width:60ch;color:#45443f;margin:-6px 0 18px}
+.g{columns:var(--min,260px) auto;column-gap:10px}
+.g button{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;margin:0 0 10px;break-inside:avoid;overflow:hidden}
+.g img{width:100%;height:auto;transition:transform .5s}
+.g button:hover img{transform:scale(1.02)}
+.vg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,240px)),1fr))}
+.vg figure{margin:0}
+.vg video{width:100%;aspect-ratio:var(--r,3/4);object-fit:contain;background:#111}
+.vg figcaption{font-size:14px;margin-top:8px;line-height:1.35}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car>button{flex:0 0 calc((100% - 20px)/3);scroll-snap-align:start;border:0;padding:0;background:#e9e8e2;cursor:zoom-in}
+.car img{width:100%;height:auto}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ctl .c{margin-left:auto;font-variant-numeric:tabular-nums}
+.deck{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.deck>button{flex:0 0 100%;scroll-snap-align:center;border:0;padding:0;background:#fff;cursor:zoom-in}
+.deck img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.stripv{overflow-x:auto;border:1px solid var(--line);background:#fff}
+.stripv img{height:clamp(240px,40vw,463px);width:auto;max-width:none}
+.stack{display:grid;gap:10px;max-width:1240px}
+.stack button{border:0;padding:0;background:none;cursor:zoom-in}
+.stack img{width:100%}
+.vnext{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(50px,7vw,100px);padding-block:30px;border-top:1px solid var(--ink)}
+.vnext button{border:0;background:none;padding:0;cursor:pointer;text-align:right}
+.vnext b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(36px,5vw,72px);line-height:.95;text-transform:uppercase}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(12,12,12,.94);display:none;align-items:center;justify-content:center;padding:60px 64px 28px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .lc{position:absolute;left:16px;top:16px;right:80px;color:#eee}
+.lb .x{position:absolute;right:12px;top:10px}
+.lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:10px}.lb .nx{right:10px}
+.lb .pill{background:#fff;border-color:#fff;color:#111}
+
+@media(max-width:860px){
+  .vhead{grid-template-columns:minmax(0,1fr)}
+  .car>button{flex-basis:calc((100% - 10px)/2)}
+  .wall .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero .tr{top:auto;bottom:calc(16.4vw * .86 + 64px);max-width:60%}
+  .hero .tl{top:auto;bottom:calc(16.4vw * .86 + 64px);max-width:38%}
+}
+@media(max-width:600px){
+  .reel{--h:62vw}.reel.wide{--h:52vw}
+  .ph2 .act .pill:not(.dark){display:none}
+  .nav{grid-template-columns:1fr auto}
+  .nav .role{display:none}
+  .nav .links{gap:12px}
+  .hero .tl{display:none}
+  .hero .tr{left:14px;right:14px;max-width:none;text-align:left;font-size:16px}
+  .scrolldown,.scrolldown2{display:none}
+  .car>button{flex-basis:86%}
+  .wall .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lb{padding:56px 8px 20px}
+  .lb .pv,.lb .nx{top:auto;bottom:12px;transform:none}
+  .name{font-size:28vw;white-space:normal;line-height:.84;bottom:-.05em}
+  .name span{display:block}
+  .hero .tr{bottom:calc(28vw * .84 * 2 + 26px)}
+  .strap,.clip{--strap:17vh}
+  .badge{--strap:17vh;--bw:178px}
+  .lan{top:-10px}
+}
+</style>
+</head>
+<body>
+<nav class="nav mono" aria-label="Main">
+  <a class="brand" href="#top">A.K.</a>
+  <div class="links"><a href="#work" data-jump="Socials">Socials</a><a href="#work" data-jump="Motion">Motion</a><a href="#work" data-jump="Web">Web &amp; decks</a><a href="#wall">Wall</a></div>
+  <div class="role">Brand &amp; visual designer</div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="tl mono"><span class="dot"></span>Portfolio — Vol. 01<br><span class="mute">Social · Motion · Decks · UI</span></div>
+  <p class="tr">I design brand campaigns, social content, motion posts, pitch decks and product screens that people actually stop for.</p>
+  <div class="lan" id="lan" aria-hidden="false">
+    <div class="swing" id="swing">
+      <div class="strap"><i><b>ADITI KUMARI • PORTFOLIO • ADITI KUMARI • PORTFOLIO • ADITI KUMARI</b></i></div>
+      <div class="clip"></div>
+      <div class="badge" id="badge" role="img" aria-label="ID badge: Aditi Kumari, Brand and Visual Designer. Drag to swing it.">
+        <div class="bt mono"><span>Aditi Kumari</span><span>2026</span></div>
+        <div class="ph">
+          <img src="img/chai-17.jpg" alt="" draggable="false"><img src="img/juniq-1.jpg" alt="" draggable="false">
+          <img src="img/as-social-holi.jpg" alt="" draggable="false"><img src="img/pelican-3-poster.jpg" alt="" draggable="false">
+        </div>
+        <span class="tag mono">View my projects</span>
+        <div class="bn">Aditi Kumari</div>
+        <div class="bf mono"><span>Brand &amp; visual<br>designer</span><span class="bar" id="bar"></span></div>
+      </div>
+    </div>
+  </div>
+  <span class="scrolldown mono">[ Drag the badge ]</span>
+  <a class="scrolldown2 mono" href="#work">[ Scroll down ]</a>
+  <h1 class="name" aria-label="Aditi Kumari">Aditi <span>Kumari</span></h1>
+</header>
+
+<main id="work" class="wrap cat">
+  <div class="sh"><h2>Selected work</h2><span class="mono mute">Socials · Motion · Web &amp; pitch decks</span></div>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="Socials">Socials</button>
+    <button aria-pressed="false" data-f="Motion">Motion</button>
+    <button aria-pressed="false" data-f="Web">Web &amp; pitch decks</button>
+  </div>
+  <div data-rows="all"></div>
+</main>
+
+<section id="wall">
+  <div class="wrap sh" style="border-bottom:0"><h2>The wall</h2><span class="mono mute">Experiences people love to scroll</span></div>
+  <div class="wall" id="wallbox">
+    <div class="cols" id="cols"></div>
+    <div class="over"><b>Scroll<br>the wall</b><span class="mono">Tap any piece to open its project</span></div>
+  </div>
+</section>
+
+<footer class="foot2 wrap mono"><span>© 2026 Aditi Kumari</span><span class="mute">Brand &amp; visual designer</span><a href="#top">Back to top ↑</a></footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vname">
+  <div class="vbar">
+    <button class="pill dark" id="vclose" aria-label="Close project">✕ Close</button>
+    <span class="vt mono" id="vt"></span>
+    <button class="pill" id="vprev" aria-label="Previous project">←</button>
+    <button class="pill" id="vnext" aria-label="Next project">→</button>
+  </div>
+  <div class="wrap" id="vbody"></div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <p class="lc mono" id="lbc"></p>
+  <button class="pill x" id="lbx" aria-label="Close">✕</button>
+  <button class="pill pv" id="lbp" aria-label="Previous image">←</button>
+  <img id="lbi" alt="">
+  <button class="pill nx" id="lbn" aria-label="Next image">→</button>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data ---------- */
+const P=[
+ {id:'appstorys',name:'AppStorys',cats:['Deck','Social','UI'],tags:'Pitch deck, social, product UI',cover:'img/as-dash-mock2.jpg',pos:'50% 45%',
+  what:'Brand, sales and product design',client:'AppStorys',
+  sum:'AppStorys is a SaaS platform that adds stories, reels, quizzes, scratch cards and other growth tools to apps and websites. I designed its 26-slide sales pitch, client pricing sheets, launch posts and the campaign dashboard.',
+  sec:[
+   {t:'Sales pitch deck',n:'26 slides: the why, the 14 growth tools with their metrics, then integrations, security, pricing and funding.',type:'deck',items:R(1,26).map(i=>`pitch/s${pad(i)}.jpg`)},
+   {t:'Launch & social posts',type:'grid',r:'1/1',min:250,items:[['as-social-hub','Showcase Hub launch'],['as-social-website','New website is live'],['as-social-soc2','SOC 2 Type 2 certified'],['as-social-reels','Bring your app to life with Reels'],['as-social-holi','Discover your Holi style'],['as-social-tools','Growth tools + proven results']].map(([f,c])=>[`img/${f}.jpg`,c])},
+   {t:'Dashboard UI',n:'Campaign dashboard: active campaigns, unique users, views and clicks, with resources and blogs on the side.',type:'grid',r:'4/3',min:320,items:[['img/as-dash-flat.jpg','Dashboard screen'],['img/as-dash-mock2.jpg','Dashboard on laptop, dark set'],['img/as-dash-mock1.jpg','Dashboard on laptop, studio set']]},
+   {t:'Client pricing sheets',n:'One-page pricing for prospects, with the plan’s tools on top and MTU-based pricing below.',type:'grid',r:'1879/2250',min:280,items:[['img/pricing-1.jpg','Pricing for CheQ, two plans'],['img/pricing-2.jpg','Pricing for Pepperfry']]}
+  ]},
+ {id:'sunheri-pyali-chai',name:'Sunheri Pyali Chai',cats:['Social'],tags:'Social campaign, 14 posts',cover:'img/chai-14.jpg',pos:'50% 40%',
+  what:'Social media design',client:'M.M. Tea Agency',
+  sum:'A premium Assam tea brand. Black, gold and a fine gold frame hold every post together, while Hinglish lines keep it warm and homely. The posts are grouped into mood stories, product posts and customer love.',
+  sec:[
+   {t:'Mood series',n:'A three-post carousel story: the problem, the turn, the comfort.',type:'grid',r:'3/4',min:220,items:[['04','Kuch din mushkil hote hain…'],['05','Par ek sip chai sab halka kar deti hai!'],['07','Jaise har sip mein ho thoda sahara!'],['17','A cup that wraps you in calm'],['16','Feeling scattered? Find your calm'],['06','Dil khush aur dimag shaant…']].map(([n,c])=>[`img/chai-${n}.jpg`,c])},
+   {t:'Product & order',type:'grid',r:'3/4',min:220,items:[['08','Bas ek Sunheri Pyali… aur kuch Kadak Kahaniyan'],['14','Har sip mein ek Sunhera Touch, order now']].map(([n,c])=>[`img/chai-${n}.jpg`,c])},
+   {t:'Customer love',n:'Testimonial posts built from real customer reviews.',type:'grid',r:'3/4',min:220,items:[['15','Feedback cards'],['09','Instagram profile with star reviews'],['13','Mani Kalra'],['12','Priya Sahu'],['11','Aarav Sharma'],['10','Pooja Jain']].map(([n,c])=>[`img/chai-${n}.jpg`,c])}
+  ]},
+ {id:'aaroh-studios',name:'Aaroh Studios',cats:['Social','Motion'],tags:'Carousel, motion posts',cover:'img/aaroh-1.jpg',pos:'50% 45%',vid:'vid/aaroh-website.mp4',
+  what:'Social content and motion',client:'Aaroh Studios (@aaroh.studios)',
+  sum:'Content for a design and growth studio. It pairs a blurred, warm photographic look with sharp editorial type, plus a vermilion carousel that teaches clients what good design really is.',
+  sec:[
+   {t:'Perception vs Reality',n:'A 5-slide educational carousel: what clients think good design, branding and growth are, and what they actually are.',type:'car',r:'4/5',items:[['Cover'],['01 · Design'],['02 · Branding'],['03 · Growth'],['Close: with Aaroh']].map((c,i)=>[`img/aaroh-${i+1}.jpg`,c[0]])},
+   {t:'Motion posts',type:'video',min:240,items:[{s:'vid/aaroh-website.mp4',p:'img/aaroh-website-poster.jpg',r:'4/5',c:'Your website isn’t the problem · 30s',loop:1},{s:'vid/aaroh-grow.mp4',p:'img/aaroh-grow-poster.jpg',r:'4/5',c:'You’re asking your business to grow · 20s',loop:1},{s:'vid/aaroh-seat.mp4',p:'img/aaroh-seat-poster.jpg',r:'9/16',c:'Reserving a seat for your brand · 10s, with sound'}]}
+  ]},
+ {id:'pelican-toys',name:'Pelican Toys',cats:['Motion'],tags:'Holi campaign, motion',cover:'img/pelican-3-poster.jpg',pos:'50% 35%',vid:'vid/pelican-3.mp4',
+  what:'Animated social campaign',client:'Pelican Toys',
+  sum:'A Holi run of short animated posts for Pelican’s water guns and tank backpacks. Each one opens on its own hook, from a movie-poster teaser to a playful warning label, and every post ends on an order prompt.',
+  sec:[{t:'Holi motion posts',n:'Six 5-second loops, 1080×1440.',type:'video',min:220,items:[[2,'The Colour Storm is coming'],[3,'Holi starts with Pelican Toys'],[4,'Ready to rule the battlefield?'],[5,'Warning: may cause tug-of-fun battles'],[6,'Look left'],[7,'Spider Tank Series']].map(([n,c])=>({s:`vid/pelican-${n}.mp4`,p:`img/pelican-${n}-poster.jpg`,r:'3/4',c,loop:1}))}]},
+ {id:'juniq',name:'Juniq',cats:['Social'],tags:'Brand carousel',cover:'img/juniq-3.jpg',pos:'50% 30%',
+  what:'Social carousel',client:'Juniq',
+  sum:'A 4-slide carousel introducing an agency’s services. It uses a black, white and orange system with italic serif accents and ends on a bold ‘99% of brands blend in’ close.',
+  sec:[{t:'Carousel',type:'car',r:'3/4',items:[['Juniq services'],['More than pretty posts'],['Strategy is our structure'],['Be the 1%']].map((c,i)=>[`img/juniq-${i+1}.jpg`,c[0]])}]},
+ {id:'indiabulls-securities',name:'Indiabulls Securities',cats:['UI'],tags:'Landing page concepts',cover:null,strip:'img/indiabulls-light.jpg',
+  what:'Web design concept',client:'Indiabulls Securities',
+  sum:'Two directions for an investing landing page: a bright green version and a dark version with a gradient. Each page runs from the hero sign-up through trust stats, offerings, tools and testimonials to the footer.',
+  sec:[
+   {t:'Direction A · light',n:'Scroll sideways to see the full page.',type:'strip',items:['img/indiabulls-light.jpg']},
+   {t:'Direction B · dark',type:'strip',items:['img/indiabulls-dark.jpg']}
+  ]},
+ {id:'optiserve',name:'OptiServe',cats:['UI'],tags:'App case study',cover:'hotel/h2.jpg',pos:'50% 50%',
+  what:'Product UI case study',client:'OptiServe (AppVersal)',
+  sum:'A web and mobile app that lets hotel guests request towels, cleaning or dining from their phone, and gives managers a dashboard to track every request in real time.',
+  sec:[{t:'Case study',type:'stack',items:R(1,5).map(i=>[`hotel/h${i}.jpg`,['Hero','Guest app in hand','Centralized dashboard','For hotel managers','Screens: customer and manager layouts'][i-1]])}]},
+ {id:'charge-setu',name:'Charge Setu',cats:['Social'],tags:'Teaser carousel',cover:'img/chargesetu-1.jpg',pos:'50% 60%',
+  what:'Launch teaser',client:'Charge Setu',
+  sum:'A 3-slide teaser for an EV-charging brand: you reach a charger, it’s out of service, and then the logo reveals “Reliability is coming…”.',
+  sec:[{t:'Teaser carousel',type:'car',r:'3/4',items:[['Ever reached a charger…'],['…only to find it out of service?'],['Reliability is coming…']].map((c,i)=>[`img/chargesetu-${i+1}.jpg`,c[0]])}]},
+ {id:'power-automate',name:'Power Automate tutorials',cats:['Motion'],tags:'YouTube, thumbnails, editing',cover:'img/yt-thumb-datatypes.jpg',pos:'40% 50%',
+  what:'YouTube thumbnails and video editing',client:'Power Automate tutorial channel',
+  sum:'Thumbnails and an animated intro for a Power Automate channel. The thumbnails share one look: a dark background, a hand-drawn selection frame, metallic type and a cut-out of the presenter.',
+  sec:[
+   {t:'Thumbnails',type:'grid',r:'16/9',min:320,items:[['img/yt-thumb-datatypes.jpg','How to use Data Types in Power Automate'],['img/yt-thumb-customobject.jpg','Custom Object in Power Automate']]},
+   {t:'Channel intro',n:'Kinetic-type intro, 8 s.',type:'video',min:520,items:[{s:'vid/yt-intro.mp4',p:'img/yt-intro-poster.jpg',r:'16/9',c:'Making Bots that work for you — Autobots'}]}
+  ]},
+];
+const ORD=['optiserve','indiabulls-securities','appstorys','juniq','pelican-toys','aaroh-studios','sunheri-pyali-chai','charge-setu','power-automate'];P.sort((x,y)=>ORD.indexOf(x.id)-ORD.indexOf(y.id));
+P.forEach((p,i)=>{p.no=pad(i+1,3);p.count=p.sec.reduce((a,s)=>a+s.items.length,0)});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const total=P.reduce((a,p)=>a+p.count,0);
+
+/* ---------- badge barcode ---------- */
+document.getElementById('bar').innerHTML=[2,1,3,1,1,2,4,1,2,1,1,3,1,2].map(w=>`<i style="width:${w}px"></i>`).join('');
+
+/* ---------- lanyard physics ---------- */
+const swing=document.getElementById('swing'),badge=document.getElementById('badge'),lan=document.getElementById('lan'),hero=document.querySelector('.hero');
+let a=reduce?0:.35,v=0,tilt=0,drag=false,lastA=0,lastT=0;
+function pivot(){const r=lan.getBoundingClientRect();return{x:r.left,y:r.top}}
+function step(){
+  if(!drag){const acc=-0.0016*Math.sin(a)*60-0.035*v; v+=acc; a+=v;}
+  tilt+=( -v*9 - tilt)*0.12;
+  swing.style.transform=`rotate(${a}rad)`;
+  badge.style.transform=`rotate(${tilt}deg) rotateY(${Math.max(-40,Math.min(40,v*260))}deg)`;
+  requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+badge.addEventListener('pointerdown',e=>{drag=true;badge.setPointerCapture(e.pointerId);lastA=a;lastT=performance.now();e.preventDefault()});
+badge.addEventListener('pointermove',e=>{
+  if(!drag)return;const p=pivot();const dx=e.clientX-p.x,dy=Math.max(40,e.clientY-p.y);
+  const na=Math.max(-1.3,Math.min(1.3,-Math.atan2(dx,dy)));const t=performance.now();
+  v=(na-lastA)/Math.max(8,t-lastT)*16;lastA=na;lastT=t;a=na;
+});
+const endDrag=()=>{drag=false};
+badge.addEventListener('pointerup',endDrag);badge.addEventListener('pointercancel',endDrag);
+badge.addEventListener('click',()=>{if(Math.abs(v)<.01)document.getElementById('work').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+let lx=null;hero.addEventListener('pointermove',e=>{if(drag||reduce)return;if(lx!==null)v+=(e.clientX-lx)*0.00004;lx=e.clientX});
+hero.addEventListener('pointerleave',()=>{lx=null});
+
+/* ---------- category rows ---------- */
+const ROWS={all:[
+  {id:'optiserve',t:'OptiServe',c:['Web'],d:'A hotel guest-service app and manager dashboard, as a case study.',wide:1,items:[1,2,3,4,5].map(n=>[`hotel/h${n}.jpg`,'OptiServe case study'])},
+  {id:'indiabulls-securities',t:'Indiabulls Securities',c:['Web'],d:'Two landing-page directions for an investing platform. Scroll sideways through the full page.',wide:1,items:[['img/indiabulls-light.jpg','Direction A, light'],['img/indiabulls-dark.jpg','Direction B, dark']]},
+  {id:'appstorys',t:'AppStorys',c:['Socials','Web'],d:'Launch posts, a 26-slide sales pitch and the campaign dashboard for a SaaS growth platform.',items:[...['as-social-hub','as-social-holi','as-social-reels','as-social-soc2','as-social-website','as-social-tools'].map(f=>[`img/${f}.jpg`,'AppStorys post']),...[1,6,7,9,16,23].map(n=>[`pitch/s${pad(n)}.jpg`,'AppStorys pitch deck']),['img/as-dash-flat.jpg','AppStorys dashboard'],['img/as-dash-mock2.jpg','AppStorys dashboard on laptop']]},
+  {id:'juniq',t:'Juniq',c:['Socials'],d:'An agency services carousel in black, white and orange with italic serif accents.',items:[1,2,3,4].map(n=>[`img/juniq-${n}.jpg`,`Juniq, slide ${n}`])},
+  {id:'pelican-toys',t:'Pelican Toys · Holi',c:['Motion'],d:'Six 5-second animated posts for water guns and tank backpacks.',vids:[2,3,4,5,6,7].map(n=>[`vid/pelican-${n}.mp4`,`img/pelican-${n}-poster.jpg`,'5s',1])},
+  {id:'aaroh-studios',t:'Aaroh Studios',c:['Socials','Motion'],d:'Content for a design and growth studio: the Perception vs Reality carousel plus three editorial motion posts.',items:[1,2,3,4,5].map(n=>[`img/aaroh-${n}.jpg`,`Perception vs Reality, slide ${n}`]),vids:[['vid/aaroh-website.mp4','img/aaroh-website-poster.jpg','30s',1],['vid/aaroh-grow.mp4','img/aaroh-grow-poster.jpg','20s',1],['vid/aaroh-seat.mp4','img/aaroh-seat-poster.jpg','10s · sound',0]]},
+  {id:'sunheri-pyali-chai',t:'Sunheri Pyali Chai',c:['Socials'],d:'Premium Assam tea. Black, gold and Hinglish, a full feed that feels like one brand.',items:['17','14','04','05','07','08','16','11','09'].map(n=>[`img/chai-${n}.jpg`,'Sunheri Pyali Chai'])},
+  {id:'charge-setu',t:'Charge Setu',c:['Socials'],d:'A 3-slide teaser that turns an EV-charging pain point into a launch.',items:[1,2,3].map(n=>[`img/chargesetu-${n}.jpg`,`Charge Setu, slide ${n}`])},
+  {id:'power-automate',t:'Power Automate tutorials',c:['Motion'],d:'YouTube thumbnails and an animated channel intro.',wide:1,items:[['img/yt-thumb-datatypes.jpg','Thumbnail: Data Types'],['img/yt-thumb-customobject.jpg','Thumbnail: Custom Object']],vids:[['vid/yt-intro.mp4','img/yt-intro-poster.jpg','8s · sound',0]]}
+ ]};
+const CATN={Socials:'Socials',Motion:'Motion',Web:'Web & pitch decks'};
+const ROWDATA=[];
+document.querySelectorAll('[data-rows]').forEach(box=>{
+  box.innerHTML=ROWS[box.dataset.rows].map((r,ri)=>{const k=ROWDATA.push(r)-1;const p=byId[r.id];
+   const vids=(r.vids||[]).map(([src,po,lab,auto])=>`<div class="vid"><video src="${src}" poster="${po}" playsinline preload="none" ${auto?'muted loop data-auto':'controls'}></video><span class="mono">${esc(lab)}</span></div>`).join('');
+   const ims=(r.items||[]).map(([src,c],i)=>`<button data-row="${k}:${i}" aria-label="Enlarge: ${esc(c)}"><img src="${src}" alt="${esc(c)}" loading="lazy"></button>`).join('');
+   return `<article class="prow" data-c="${r.c.join(' ')}"><div class="ph2"><div><div class="nm"><span class="mono mute">${pad(ri+1)}</span><h3>${esc(r.t)}</h3><span class="mono ct">${r.c.map(x=>CATN[x]).join(' · ')}</span></div><p class="ds">${esc(r.d)}</p></div>
+   <div class="act"><button class="pill" data-sc="-1" aria-label="Scroll left">←</button><button class="pill" data-sc="1" aria-label="Scroll right">→</button><button class="pill dark" data-open="${r.id}">View project →</button></div></div>
+   <div class="reel${r.wide?' wide':''}">${r.vids&&!r.items?vids:ims+vids}</div></article>`}).join('');
+});
+document.querySelectorAll('.prow').forEach(row=>{const reel=row.querySelector('.reel');
+  row.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>reel.scrollBy({left:+b.dataset.sc*reel.clientWidth*.8,behavior:reduce?'auto':'smooth'})))});
+const fb=document.querySelectorAll('.filters button');
+function setF(f){fb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));document.querySelectorAll('.prow').forEach(r=>r.hidden=!(f==='all'||r.dataset.c.split(' ').includes(f)))}
+fb.forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>setF(a.dataset.jump)));
+const rvio=new IntersectionObserver(es=>es.forEach(en=>{const vd=en.target;if(en.isIntersecting){vd.preload='auto';vd.play().catch(()=>{})}else vd.pause()}),{threshold:.4});
+if(!reduce)document.querySelectorAll('.reel video[data-auto]').forEach(v=>rvio.observe(v));
+
+/* ---------- wall ---------- */
+const W=[['chai-17','sunheri-pyali-chai'],['as-social-holi','appstorys'],['aaroh-2','aaroh-studios'],['pelican-4-poster','pelican-toys'],['juniq-1','juniq'],['chargesetu-2','charge-setu'],['as-social-reels','appstorys'],['chai-08','sunheri-pyali-chai'],['aaroh-website-poster','aaroh-studios'],['yt-thumb-customobject','power-automate'],['juniq-3','juniq'],['chai-12','sunheri-pyali-chai'],['as-social-soc2','appstorys'],['pelican-6-poster','pelican-toys'],['chargesetu-1','charge-setu'],['chai-16','sunheri-pyali-chai'],['as-social-tools','appstorys'],['aaroh-4','aaroh-studios'],['juniq-4','juniq'],['pelican-2-poster','pelican-toys'],['chai-05','sunheri-pyali-chai'],['as-social-hub','appstorys'],['chai-10','sunheri-pyali-chai'],['aaroh-grow-poster','aaroh-studios'],['juniq-2','juniq'],['pelican-7-poster','pelican-toys'],['chai-13','sunheri-pyali-chai'],['as-social-website','appstorys'],['chargesetu-3','charge-setu']];
+const cols=document.getElementById('cols');
+function buildWall(){const n=innerWidth<=600?2:innerWidth<=860?3:5;const cs=Array.from({length:n},()=>[]);
+  W.forEach((w,i)=>cs[i%n].push(w));
+  cols.innerHTML=cs.map(c=>`<div class="col">${c.map(([f,id])=>`<button data-open="${id}" aria-label="Open ${esc(byId[id].name)}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`).join('')}
+buildWall();let wn=innerWidth;addEventListener('resize',()=>{const k=innerWidth<=600?2:innerWidth<=860?3:5,ok=wn<=600?2:wn<=860?3:5;wn=innerWidth;if(k!==ok)buildWall()});
+const wallbox=document.getElementById('wallbox');
+function wallMove(){if(reduce)return;const r=wallbox.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const p=(innerHeight-r.top)/(innerHeight+r.height);
+  [...cols.children].forEach((c,i)=>{const sp=[-.35,.15,-.55,.05,-.25][i%5];c.style.transform=`translateY(${(p-.5)*sp*r.height}px)`})}
+
+/* ---------- viewer ---------- */
+const viewer=document.getElementById('viewer'),vbody=document.getElementById('vbody'),vt=document.getElementById('vt');
+let cur=null,lastFocus=null;
+function secHTML(s,si){
+  const head=`<div class="st"><h3>${esc(s.t)}</h3><span class="mono mute">${s.items.length} ${s.items.length===1?'piece':'pieces'}</span></div>${s.n?`<p class="note">${esc(s.n)}</p>`:''}`;
+  if(s.type==='grid')return `<section class="vsec">${head}<div class="g" style="--r:${s.r};--min:${s.min||260}px">${s.items.map(([src,c],i)=>`<button data-lb="${si}:${i}" aria-label="Enlarge: ${esc(c)}"><img src="${src}" alt="${esc(c)}" loading="lazy"></button>`).join('')}</div></section>`;
+  if(s.type==='car')return `<section class="vsec">${head}<div class="car" data-scroller style="--r:${s.r}">${s.items.map(([src,c],i)=>`<button data-lb="${si}:${i}" aria-label="Enlarge: ${esc(c)}"><img src="${src}" alt="${esc(c)}" loading="lazy"></button>`).join('')}</div><div class="ctl"><button class="pill" data-prev aria-label="Previous slide">←</button><button class="pill" data-next aria-label="Next slide">→</button><span class="c mono" data-count></span></div></section>`;
+  if(s.type==='deck')return `<section class="vsec">${head}<div class="deck" data-scroller tabindex="0" aria-label="${esc(s.t)}">${s.items.map((src,i)=>`<button data-lb="${si}:${i}" aria-label="Enlarge slide ${i+1}"><img src="${src}" alt="Slide ${i+1}" loading="${i<2?'eager':'lazy'}"></button>`).join('')}</div><div class="ctl"><button class="pill" data-prev aria-label="Previous slide">←</button><button class="pill" data-next aria-label="Next slide">→</button><span class="c mono" data-count></span></div></section>`;
+  if(s.type==='video')return `<section class="vsec">${head}<div class="vg" style="--min:${s.min||240}px">${s.items.map(o=>`<figure><video style="--r:${o.r}" src="${o.s}" poster="${o.p}" controls playsinline preload="none" ${o.loop?'muted loop data-auto':''}></video><figcaption>${esc(o.c)}</figcaption></figure>`).join('')}</div></section>`;
+  if(s.type==='strip')return `<section class="vsec">${head}${s.items.map(src=>`<div class="stripv"><img src="${src}" alt="${esc(s.t)}" loading="lazy"></div>`).join('')}</section>`;
+  if(s.type==='stack')return `<section class="vsec">${head}<div class="stack">${s.items.map(([src,c],i)=>`<button data-lb="${si}:${i}" aria-label="Enlarge: ${esc(c)}"><img src="${src}" alt="${esc(c)}" loading="lazy"></button>`).join('')}</div></section>`;
+  return '';
+}
+function render(p){
+  const i=P.indexOf(p),nx=P[(i+1)%P.length];
+  vt.textContent=`${p.no} / ${pad(P.length,3)} — ${p.name}`;
+  vbody.innerHTML=`<div class="vhead"><div><span class="mono mute">${p.no} — ${esc(p.what)}</span><h2 id="vname">${esc(p.name)}</h2></div>
+  <div><p>${esc(p.sum)}</p><dl class="mono"><dt>Client</dt><dd>${esc(p.client)}</dd><dt>Work</dt><dd>${esc(p.tags)}</dd><dt>Pieces</dt><dd>${p.count}</dd></dl></div></div>
+  ${p.sec.map(secHTML).join('')}
+  <div class="vnext"><span class="mono mute">Next project</span><button data-open="${nx.id}"><span class="mono mute">${nx.no}</span><b>${esc(nx.name)} →</b></button></div>`;
+  vbody.querySelectorAll('[data-scroller]').forEach(sc=>{
+    const box=sc.parentElement,cnt=box.querySelector('[data-count]'),n=sc.children.length;
+    const idx=()=>Math.round(sc.scrollLeft/(sc.children[0].offsetWidth+10));
+    const upd=()=>{if(cnt)cnt.textContent=`${Math.min(n,idx()+1)} / ${n}`};
+    const go=d=>{const k=Math.max(0,Math.min(n-1,idx()+d));sc.scrollTo({left:sc.children[k].offsetLeft-sc.offsetLeft,behavior:reduce?'auto':'smooth'})};
+    box.querySelector('[data-prev]').addEventListener('click',()=>go(-1));
+    box.querySelector('[data-next]').addEventListener('click',()=>go(1));
+    sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    sc.addEventListener('scroll',upd,{passive:true});upd();
+  });
+  const vio=new IntersectionObserver(es=>es.forEach(en=>{const vd=en.target;if(en.isIntersecting){vd.preload='auto';vd.play().catch(()=>{})}else vd.pause()}),{root:viewer,threshold:.5});
+  if(!reduce)vbody.querySelectorAll('video[data-auto]').forEach(vd=>vio.observe(vd));
+}
+function openP(id,push=true){
+  const p=byId[id];if(!p)return;cur=p;if(!viewer.classList.contains('on'))lastFocus=document.activeElement;
+  render(p);viewer.scrollTop=0;viewer.classList.add('on');document.body.style.overflow='hidden';
+  document.getElementById('vclose').focus({preventScroll:true});
+  if(push&&location.hash!=='#'+id){try{history.pushState(null,'','#'+id)}catch(e){location.hash=id}}
+}
+function closeP(push=true){
+  if(!viewer.classList.contains('on'))return;
+  viewer.classList.remove('on');document.body.style.overflow='';vbody.querySelectorAll('video').forEach(v=>v.pause());
+  setTimeout(()=>{if(!viewer.classList.contains('on'))vbody.innerHTML=''},600);
+  if(push&&byId[location.hash.slice(1)]){try{history.pushState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+  if(lastFocus)lastFocus.focus({preventScroll:true});cur=null;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openP(b.dataset.open)}});
+document.getElementById('vclose').addEventListener('click',()=>closeP());
+document.getElementById('vprev').addEventListener('click',()=>{const i=P.indexOf(cur);openP(P[(i-1+P.length)%P.length].id)});
+document.getElementById('vnext').addEventListener('click',()=>{const i=P.indexOf(cur);openP(P[(i+1)%P.length].id)});
+function fromHash(){const id=location.hash.slice(1);if(byId[id])openP(id,false);else closeP(false)}
+addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);fromHash();
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let L=[],li=0;
+function lbShow(){const it=L[li];lbi.src=it[0];lbi.alt=it[1];lbc.textContent=`${it[1]} — ${li+1} / ${L.length}`}
+vbody.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b||!cur)return;const[si,ii]=b.dataset.lb.split(':').map(Number);const s=cur.sec[si];
+  L=s.items.map((it,k)=>Array.isArray(it)?it:[it,`${s.t}, slide ${k+1}`]);li=ii;lbShow();lb.classList.add('on');document.getElementById('lbx').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-row]');if(!b)return;const[k,i]=b.dataset.row.split(':').map(Number);L=ROWDATA[k].items;li=i;lbShow();lb.classList.add('on');document.getElementById('lbx').focus()});
+const lbClose=()=>{lb.classList.remove('on');lbi.removeAttribute('src')};
+document.getElementById('lbx').addEventListener('click',lbClose);
+document.getElementById('lbp').addEventListener('click',()=>{li=(li-1+L.length)%L.length;lbShow()});
+document.getElementById('lbn').addEventListener('click',()=>{li=(li+1)%L.length;lbShow()});
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('on')){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight'){li=(li+1)%L.length;lbShow()}if(e.key==='ArrowLeft'){li=(li-1+L.length)%L.length;lbShow()}return}
+  if(viewer.classList.contains('on')&&e.key==='Escape')closeP();
+});
+
+/* ---------- nav ---------- */
+const navEl=document.querySelector('.nav');
+/* ---------- scroll loop ---------- */
+let ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{wallMove();navEl.classList.toggle('solid',scrollY>innerHeight*.6);ticking=false})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+}
+</script>
+</body>
+</html>
